@@ -33,6 +33,14 @@ mac-mini
 and writes that file for you. `DOTFILES_TOPICS="aws php"` works for a one-off.
 `script/topics` prints what's enabled.
 
+### mac-mini
+
+The `mac-mini` topic sets up an always-on machine: no system sleep, restart
+after power loss or a freeze, Remote Login (SSH), and `tailscaled` as a boot
+daemon. After `script/install`, `sudo tailscale up` prints a login URL the
+first time; in the Tailscale admin console, consider disabling key expiry for
+the mini. With FileVault on, a power-cut restart stops at the unlock screen.
+
 ## components
 
 There's a few special files in the hierarchy. Apart from `bin/` and
