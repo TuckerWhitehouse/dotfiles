@@ -1,5 +1,8 @@
+brew 'ast-grep'
+brew 'bat'
 brew 'httpie'
 brew 'jq'
+brew 'ripgrep'
 brew 'uv'
 brew 'wget'
 
