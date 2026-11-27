@@ -1,0 +1,3 @@
+# tailscaled as a boot-time system daemon (runs before anyone logs in, unlike
+# the Tailscale GUI app). Don't install the tailscale-app cask alongside it.
+brew 'tailscale'
