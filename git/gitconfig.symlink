@@ -41,6 +41,13 @@
         ff = only
 [credential]
         helper = osxkeychain
+# GitHub uses gh's login (`gh auth login`) instead of a Keychain token
+[credential "https://github.com"]
+        helper =
+        helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+        helper =
+        helper = !gh auth git-credential
 
 # https://git-lfs.github.com/
 [filter "lfs"]
