@@ -1,3 +1,6 @@
+# Windows games: install Windows Steam inside a CrossOver bottle (paid; free trial)
+cask 'crossover'
+
 cask 'curseforge'
 cask 'minecraft'
 cask 'nvidia-geforce-now'
