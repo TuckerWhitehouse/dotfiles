@@ -17,9 +17,26 @@ above and see what components may mesh up with you.
 [Fork it](https://github.com/holman/dotfiles/fork), remove what you don't
 use, and build on what you do use.
 
+## topics are opt-in
+
+A handful of core topics are always enabled; they're listed, in load order, in
+`topics.core`. Every other topic directory (`aws`, `php`, `games`, `mac-mini`,
+…) does nothing until you list it in `~/.dotfiles-topics`, one per line:
+
+```
+# ~/.dotfiles-topics
+php
+mac-mini
+```
+
+`script/bootstrap` asks which optional topics to enable the first time it runs
+and writes that file for you. `DOTFILES_TOPICS="aws php"` works for a one-off.
+`script/topics` prints what's enabled.
+
 ## components
 
-There's a few special files in the hierarchy.
+There's a few special files in the hierarchy. Apart from `bin/` and
+`functions/`, they only take effect for enabled topics.
 
 - **bin/**: Anything in `bin/` will get added to your `$PATH` and be made
   available everywhere.
@@ -29,12 +46,16 @@ There's a few special files in the hierarchy.
   expected to setup `$PATH` or similar.
 - **topic/completion.zsh**: Any file named `completion.zsh` is loaded
   last and is expected to setup autocomplete.
-- **topic/Brewfile**: Any file named `Brewfile` will trigger `brew bundle` when you run `script/install`.
+- **topic/Brewfile**: Any file named `Brewfile` is run through `brew bundle`
+  when you run `script/install`. Brewfiles can also list VS Code extensions
+  (`vscode "publisher.extension"`).
 - **topic/install.sh**: Any file named `install.sh` is executed when you run `script/install`. To avoid being loaded automatically, its extension is `.sh`, not `.zsh`.
 - **topic/\*.symlink**: Any file ending in `*.symlink` gets symlinked into
-  your `$HOME`. This is so you can keep all of those versioned in your dotfiles
-  but still keep those autoloaded files in your home directory. These get
-  symlinked in when you run `script/bootstrap`.
+  your `$HOME` (`git/gitconfig.symlink` → `~/.gitconfig`) when you run
+  `script/bootstrap`.
+- **topic/\*.xdg**: Any file or directory ending in `*.xdg` gets symlinked
+  into `~/.config` (`ghostty/ghostty.xdg` → `~/.config/ghostty`) when you run
+  `script/bootstrap`.
 
 ## install
 
