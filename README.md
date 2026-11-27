@@ -43,8 +43,7 @@ the mini. With FileVault on, a power-cut restart stops at the unlock screen.
 
 ## components
 
-There's a few special files in the hierarchy. Apart from `bin/` and
-`functions/`, they only take effect for enabled topics.
+There's a few special files in the hierarchy. Apart from `bin/`, they only take effect for enabled topics.
 
 - **bin/**: Anything in `bin/` will get added to your `$PATH` and be made
   available everywhere.
