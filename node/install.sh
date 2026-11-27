@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 
-source fnm.zsh
+eval "$(fnm env)"
 
-fnm install 'lts/*'
-fnm default 'lts/*'
+fnm install --lts
+fnm default lts-latest

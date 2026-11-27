@@ -1,3 +1,3 @@
-cask 'temurin' # https://adoptium.net
-# cask 'intellij-idea'
-brew 'maven'
+cask 'zulu@21' # https://www.azul.com/downloads/
+
+vscode 'vscjava.vscode-java-pack'

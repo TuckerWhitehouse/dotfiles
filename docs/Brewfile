@@ -1,0 +1,6 @@
+# Document & image tooling
+brew 'graphviz'
+brew 'imagemagick'
+brew 'pandoc'
+
+cask 'basictex'

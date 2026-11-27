@@ -1,0 +1,5 @@
+# Docker engine in a Lima VM, no Docker Desktop (works headless, e.g. on the mac-mini)
+brew 'colima'
+brew 'docker'
+brew 'docker-buildx'
+brew 'docker-compose'
