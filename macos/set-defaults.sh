@@ -3,8 +3,8 @@
 #
 # Only settings that differ from a fresh install's defaults and still work.
 # Language, region, time zone, appearance and software updates are left to
-# Setup Assistant / macOS defaults. Machine-specific power and sharing
-# settings live in the opt-in mac-mini topic.
+# Setup Assistant / macOS defaults, and so is power management, except on
+# the mac-mini topic, which sets its own.
 
 # Close System Settings, to prevent it from overriding settings we’re about to change
 osascript -e 'tell application "System Settings" to quit'
@@ -75,22 +75,10 @@ defaults write NSGlobalDomain KeyRepeat -int 1
 defaults write NSGlobalDomain InitialKeyRepeat -int 10
 
 ###############################################################################
-# Energy saving                                                               #
-###############################################################################
-
-# Sleep the display after 15 minutes
-sudo pmset -a displaysleep 15
-
-# Laptops: sleep after 5 minutes on battery
-sudo pmset -b sleep 5 2> /dev/null
-
-###############################################################################
 # Screenshots                                                                 #
 ###############################################################################
 
-# Save screenshots to the desktop, as PNG, without window shadows
-defaults write com.apple.screencapture location -string "${HOME}/Desktop"
-defaults write com.apple.screencapture type -string "png"
+# Save screenshots without window shadows
 defaults write com.apple.screencapture disable-shadow -bool true
 
 ###############################################################################
