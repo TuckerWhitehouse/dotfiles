@@ -122,19 +122,64 @@ link_file () {
   fi
 }
 
+setup_topics () {
+  if ! [ -f "$HOME/.dotfiles-topics" ]
+  then
+    info 'setup optional topics'
+
+    local optional=""
+    for dir in "$DOTFILES_ROOT"/*/
+    do
+      local topic="$(basename "$dir")"
+      case "$topic" in bin|functions|script) continue ;; esac
+      grep -qx "$topic" topics.core || optional="$optional $topic"
+    done
+
+    user " - Optional topics to enable (space-separated), from:$optional"
+    read -e enabled
+
+    {
+      echo "# Optional dotfiles topics to enable, one per line (see topics.core)."
+      for topic in $optional
+      do
+        case " $enabled " in
+          *" $topic "*) echo "$topic" ;;
+          *) echo "# $topic" ;;
+        esac
+      done
+    } > "$HOME/.dotfiles-topics"
+
+    success "wrote ~/.dotfiles-topics"
+  fi
+}
+
 install_dotfiles () {
   info 'installing dotfiles'
 
   local overwrite_all=false backup_all=false skip_all=false
 
-  for src in $(find -H "$DOTFILES_ROOT" -maxdepth 2 -name '*.symlink' -not -path '*.git*')
+  mkdir -p "$HOME/.config"
+
+  for topic in $(script/topics)
   do
-    dst="$HOME/.$(basename "${src%.*}")"
-    link_file "$src" "$dst"
+    # topic/name.symlink -> ~/.name
+    for src in "$DOTFILES_ROOT/$topic"/*.symlink
+    do
+      [ -e "$src" ] || continue
+      link_file "$src" "$HOME/.$(basename "${src%.*}")"
+    done
+
+    # topic/name.xdg -> ~/.config/name
+    for src in "$DOTFILES_ROOT/$topic"/*.xdg
+    do
+      [ -e "$src" ] || continue
+      link_file "$src" "$HOME/.config/$(basename "${src%.*}")"
+    done
   done
 }
 
 setup_gitconfig
+setup_topics
 install_dotfiles
 
 # Let's install and setup homebrew.

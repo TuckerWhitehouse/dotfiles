@@ -1,13 +1,23 @@
 #!/usr/bin/env bash
 #
-# Run all dotfiles installers.
+# Run the Brewfile and install.sh of every enabled topic (see script/topics).
 
 set -e
 
-cd "$(dirname $0)"/..
+cd "$(dirname "$0")"/..
 
-# find the Brewfiles and run them iteratively
-find . -name Brewfile | while read brewfile ; do brew bundle --file="${brewfile}" --no-lock ; done
+topics=$(script/topics)
 
-# find the installers and run them iteratively
-find . -name install.sh | while read installer ; do sh -c "${installer}" ; done
+for topic in $topics; do
+  if [ -f "$topic/Brewfile" ]; then
+    echo "› brew bundle --file=$topic/Brewfile"
+    brew bundle --file="$topic/Brewfile"
+  fi
+done
+
+for topic in $topics; do
+  if [ -f "$topic/install.sh" ]; then
+    echo "› $topic/install.sh"
+    "./$topic/install.sh"
+  fi
+done

@@ -12,9 +12,26 @@ then
   source ~/.localrc
 fi
 
-# all of our zsh files (only support a single level of nesting for performance)
+# enabled topics: topics.core plus ~/.dotfiles-topics (one per line, `#`
+# comments) plus $DOTFILES_TOPICS. Mirrors script/topics without forking.
+typeset -gaU dotfiles_topics
+for _file in $ZSH/topics.core ~/.dotfiles-topics; do
+  [[ -r $_file ]] || continue
+  for _topic in ${(f)"$(<$_file)"}; do
+    _topic=${${_topic%%\#*}//[[:space:]]/}
+    [[ -n $_topic ]] && dotfiles_topics+=($_topic)
+  done
+done
+dotfiles_topics+=(${=DOTFILES_TOPICS})
+unset _file _topic
+
+# the zsh files of every enabled topic (only a single level of nesting, for performance)
 typeset -U config_files
-config_files=($ZSH/*/*.zsh)
+config_files=()
+for _topic in $dotfiles_topics; do
+  config_files+=($ZSH/$_topic/*.zsh(N))
+done
+unset _topic
 
 # load the path files
 for file in ${(M)config_files:#*/path.zsh}
