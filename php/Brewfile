@@ -1,2 +1,7 @@
 brew 'php'
 brew 'composer'
+
+vscode 'bmewburn.vscode-intelephense-client'
+vscode 'laravel.vscode-laravel'
+vscode 'onecentlin.laravel-blade'
+vscode 'open-southeners.laravel-pint'

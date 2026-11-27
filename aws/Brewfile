@@ -1,3 +1,5 @@
 brew 'awscli'
 brew 'cfn-lint'
-cask 'nosql-workbench'
+
+vscode 'aws-scripting-guy.cform'
+vscode 'kddejong.vscode-cfn-lint'
