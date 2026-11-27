@@ -2,18 +2,12 @@
 [include]
         path = ~/.gitconfig.local
 [alias]
-        co          = checkout
-        com         = checkout master
-        pick        = cherry-pick
-        sneak       = commit --amend --no-edit
-        promote     = !$ZSH/bin/git-promote
-        sweep       = !$ZSH/bin/git-delete-local-merged
-        wtf         = !$ZSH/bin/git-wtf
-        count       = !git shortlog -sn
-        origin-head = !$ZSH/bin/git-origin-head
-        refresh     = !$ZSH/bin/git-refresh
+        co       = checkout
+        pick     = cherry-pick
+        sneak    = commit --amend --no-edit
         # https://stackoverflow.com/a/70205254
-        continue    = "-c core.editor=true rebase --continue"
+        continue = "-c core.editor=true rebase --continue"
+        # `git refresh` is bin/git-refresh
 [color]
         diff = auto
         status = auto
