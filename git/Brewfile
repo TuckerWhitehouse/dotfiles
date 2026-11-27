@@ -1,6 +1,5 @@
 brew 'git'
 brew 'git-lfs'
 brew 'gh'
-brew 'fzf'
 
 cask 'github'

@@ -1,9 +1,5 @@
-brew 'coreutils'
-brew 'findutils'
 brew 'httpie'
 brew 'jq'
-brew 'mas'
-brew 'trash'
 brew 'uv'
 brew 'wget'
 
@@ -13,6 +9,3 @@ cask 'claude'
 cask 'google-chrome'
 cask 'httpie-desktop'
 cask 'raycast'
-
-# Xcode is huge and slow to install via mas; install it by hand when needed:
-# mas 'Xcode', id: 497799835
