@@ -9,8 +9,12 @@ git clone https://github.com/TuckerWhitehouse/dotfiles.git ~/.dotfiles
 ~/.dotfiles/script/bootstrap
 ```
 
-It asks for your git name and email and which optional topics you want,
-links the config files into `~`, then runs `dotfiles`.
+On a brand-new Mac, `git` first offers to install Apple's Command Line Tools;
+let it finish, then run the clone again.
+
+Bootstrap asks for your git name and email and which optional topics you want,
+links the config files into `~`, then runs `dotfiles`. Afterwards, open a new
+terminal window and run `gh auth login`.
 
 ## Whenever
 
