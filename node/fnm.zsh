@@ -1,10 +1,10 @@
 export FNM_NODE_DIST_MIRROR=https://nodejs.org/dist
-eval "$(fnm env --use-on-cd --log-level error)"
+# On cd, switch to the closest .nvmrc/.node-version in this or a parent
+# directory, and back to the default Node when there is none.
+eval "$(fnm env --use-on-cd --version-file-strategy=recursive --log-level error)"
 
 alias nvm="fnm" # Alias to nvm for muscle memory
-# npx runs on the default Node (latest LTS), whatever version the current
-# project pins; use `command npx` for the project's own Node.
-alias npx="fnm exec --using=default npx --yes"
+alias npx="npx --yes"
 alias tsx="npx tsx"
 
 # Let corepack fetch the yarn/pnpm version a project pins without asking
