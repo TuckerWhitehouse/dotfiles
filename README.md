@@ -2,13 +2,6 @@
 
 My Mac setup: apps, CLI tools, shell, git and macOS settings, in one repo.
 
-```mermaid
-flowchart LR
-  new["New Mac"] -- "once" --> boot["script/bootstrap"]
-  boot --> df["dotfiles"]
-  edit["Changed a Brewfile or setting"] -- "whenever" --> df
-```
-
 ## Once, on a new Mac
 
 ```sh
