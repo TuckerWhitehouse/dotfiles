@@ -4,7 +4,6 @@ brew 'httpie'
 brew 'jq'
 brew 'ripgrep'
 brew 'uv'
-brew 'wget'
 
 cask '1password'
 cask '1password-cli'

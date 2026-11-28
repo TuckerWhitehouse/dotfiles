@@ -2,6 +2,4 @@ brew 'php'
 brew 'composer'
 
 vscode 'bmewburn.vscode-intelephense-client'
-vscode 'laravel.vscode-laravel'
-vscode 'onecentlin.laravel-blade'
-vscode 'open-southeners.laravel-pint'
+vscode 'laravel.vscode-laravel' # includes Blade and Pint
