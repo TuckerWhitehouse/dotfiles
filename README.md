@@ -4,8 +4,9 @@ My Mac setup: apps, CLI tools, shell, git and macOS settings, in one repo.
 
 ```mermaid
 flowchart LR
-  A["<b>Once</b>, on a new Mac<br/>script/bootstrap"] --> B["<b>Whenever</b><br/>dotfiles"]
-  B -- "after a change,<br/>or every so often" --> B
+  new["New Mac"] -- "once" --> boot["script/bootstrap"]
+  boot --> df["dotfiles"]
+  edit["Changed a Brewfile or setting"] -- "whenever" --> df
 ```
 
 ## Once, on a new Mac
@@ -72,4 +73,5 @@ In each enabled topic folder:
 
 </details>
 
-Inspired by [holman/dotfiles](https://github.com/holman/dotfiles).
+Topic layout from [holman/dotfiles](https://github.com/holman/dotfiles); macOS
+settings from [mathiasbynens/dotfiles](https://github.com/mathiasbynens/dotfiles).
