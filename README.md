@@ -61,7 +61,7 @@ There's a few special files in the hierarchy. Apart from `bin/`, they only take 
   your `$HOME` (`git/gitconfig.symlink` → `~/.gitconfig`) when you run
   `script/bootstrap`.
 - **topic/\*.xdg**: Any file or directory ending in `*.xdg` gets symlinked
-  into `~/.config` (`ghostty/ghostty.xdg` → `~/.config/ghostty`) when you run
+  into `~/.config` (`terminal/ghostty.xdg` → `~/.config/ghostty`) when you run
   `script/bootstrap`.
 
 ## install
@@ -76,7 +76,7 @@ cd ~/.dotfiles && script/bootstrap
 This will symlink the appropriate files in `.dotfiles` to your home directory.
 Everything is configured and tweaked within `~/.dotfiles`.
 
-The main file you'll want to change right off the bat is `zsh/zshrc.symlink`,
+The main file you'll want to change right off the bat is `terminal/zshrc.symlink`,
 which sets up a few paths that'll be different on your particular machine.
 
 `dotfiles` is a simple script that installs some dependencies, sets sane macOS
