@@ -28,7 +28,7 @@ you change anything in this repo, or every so often to stay current.
 |---|---|
 | Add an app or tool | Add a `cask '…'` or `brew '…'` line to a topic's `Brewfile` |
 | Add a VS Code extension | Add `vscode '…'` to `vscode/Brewfile` |
-| Add a global npm CLI | Add `npm:…` to the `mise use` line in `node/install.sh` |
+| Add a global npm CLI | Add it to the `npm install` line in `node/install.sh` |
 | Turn on an optional topic | Add its name to `~/.dotfiles-topics` |
 | Change a macOS setting | Edit `macos/set-defaults.sh` |
 
