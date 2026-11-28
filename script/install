@@ -13,6 +13,14 @@ failed=""
 
 for topic in $topics; do
   if [ -f "$topic/Brewfile" ]; then
+    # Homebrew loads third-party taps' casks and formulae only once trusted.
+    # Listing one by full name (user/tap/name) in a Brewfile is the opt-in.
+    sed -nE "s/^(cask|brew) '([^/']+\/[^/']+\/[^']+)'.*/\1 \2/p" "$topic/Brewfile" |
+      while read -r kind name; do
+        [ "$kind" = brew ] && kind=formula
+        brew trust --quiet --"$kind" "$name"
+      done
+
     # `check` also fails when something is outdated, so this still upgrades
     if brew bundle check --file="$topic/Brewfile" > /dev/null 2>&1; then
       echo "› $topic/Brewfile is up to date"
