@@ -40,10 +40,17 @@ done
 
 # List what's installed but in no enabled Brewfile. Only lists: uninstall
 # anything you don't want with `brew uninstall` (or `code --uninstall-extension`).
-# Formulae are limited to `brew leaves`, so dependencies don't show up.
+# Formulae are limited to `brew leaves`, and VS Code extensions skip ones that
+# another extension installs (its extensionPack/extensionDependencies), so
+# dependencies don't show up.
+bundled=$(for f in "$HOME"/.vscode/extensions/*/package.json; do
+    for key in extensionPack extensionDependencies; do
+      plutil -extract "$key" json -o - "$f" 2> /dev/null && echo
+    done
+  done | tr -d '[]"' | tr ',' '\n' | tr '[:upper:]' '[:lower:]' | tr '\n' ' ')
 leftovers=$(for topic in $topics; do [ -f "$topic/Brewfile" ] && cat "$topic/Brewfile"; done |
   brew bundle cleanup --file=- 2>/dev/null |
-  awk -v leaves=" $(brew leaves | tr '\n' ' ')" '
+  awk -v leaves=" $(brew leaves | tr '\n' ' ')" -v bundled=" $bundled " '
     /^Would `brew cleanup`/ { exit }
     /^Would (uninstall|untap)/ {
       if (n) print line
@@ -52,6 +59,7 @@ leftovers=$(for topic in $topics; do [ -f "$topic/Brewfile" ] && cat "$topic/Bre
     }
     /^Run `brew bundle/ || kind == "" { next }
     kind == "formulae" && index(leaves, " " $0 " ") == 0 { next }
+    kind == "VSCode extensions" && index(bundled, " " tolower($0) " ") { next }
     { line = line (n++ ? ", " : " ") $0 }
     END { if (n) print line }' || true)
 if [ -n "$leftovers" ]; then
