@@ -1,5 +1,4 @@
 brew 'awscli'
 brew 'cfn-lint'
 
-vscode 'aws-scripting-guy.cform'
 vscode 'kddejong.vscode-cfn-lint'
