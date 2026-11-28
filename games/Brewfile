@@ -13,4 +13,4 @@ cask 'nvidia-geforce-now'
 cask 'prismlauncher'
 cask 'steam'
 
-# OpenRCT2's cask was disabled (fails Gatekeeper); get it from https://openrct2.io
+# OpenRCT2's cask was disabled (not notarized); games/install.sh downloads it
