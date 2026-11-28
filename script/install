@@ -10,8 +10,13 @@ topics=$(script/topics)
 
 for topic in $topics; do
   if [ -f "$topic/Brewfile" ]; then
-    echo "› brew bundle --file=$topic/Brewfile"
-    brew bundle --file="$topic/Brewfile"
+    # `check` also fails when something is outdated, so this still upgrades
+    if brew bundle check --file="$topic/Brewfile" > /dev/null 2>&1; then
+      echo "› $topic/Brewfile is up to date"
+    else
+      echo "› brew bundle --file=$topic/Brewfile"
+      brew bundle --file="$topic/Brewfile"
+    fi
   fi
 done
 
@@ -21,3 +26,24 @@ for topic in $topics; do
     "./$topic/install.sh"
   fi
 done
+
+# List what's installed but in no enabled Brewfile. Only lists: uninstall
+# anything you don't want with `brew uninstall` (or `code --uninstall-extension`).
+# Formulae are limited to `brew leaves`, so dependencies don't show up.
+leftovers=$(for topic in $topics; do [ -f "$topic/Brewfile" ] && cat "$topic/Brewfile"; done |
+  brew bundle cleanup --file=- 2>/dev/null |
+  awk -v leaves=" $(brew leaves | tr '\n' ' ')" '
+    /^Would `brew cleanup`/ { exit }
+    /^Would (uninstall|untap)/ {
+      if (n) print line
+      kind = $0; sub(/^Would (uninstall )?/, "", kind); sub(/:$/, "", kind)
+      line = "  " kind ":"; n = 0; next
+    }
+    /^Run `brew bundle/ || kind == "" { next }
+    kind == "formulae" && index(leaves, " " $0 " ") == 0 { next }
+    { line = line (n++ ? ", " : " ") $0 }
+    END { if (n) print line }' || true)
+if [ -n "$leftovers" ]; then
+  echo "› Installed but not in any enabled Brewfile:"
+  echo "$leftovers"
+fi
