@@ -1,0 +1,39 @@
+cask 'visual-studio-code'
+
+# Language-specific extensions live in their topics (aws, java, php).
+# Built in now, so not listed: .env, Mermaid in Markdown preview, .gitignore
+# syntax, YAML/Dockerfile syntax, file icons.
+
+# Editing & formatting
+vscode 'editorconfig.editorconfig'
+# oxlint + oxfmt; uses the versions installed in each project
+vscode 'oxc.oxc-vscode'
+vscode 'yoavbls.pretty-ts-errors'
+# TypeScript 7 (native) language server; VS Code still bundles TS 6
+vscode 'typescriptteam.native-preview'
+vscode 'webpro.vscode-knip'
+vscode 'bierner.comment-tagged-templates'
+vscode 'bradlc.vscode-tailwindcss'
+vscode 'npmx-dev.vscode-npmx'
+vscode 'ms-playwright.playwright'
+vscode 'vitest.explorer'
+
+# Python (uv is in system); installs Pylance, debugpy and Python Environments too
+vscode 'ms-python.python'
+
+# GitHub
+vscode 'github.vscode-pull-request-github'
+vscode 'github.vscode-github-actions'
+
+# Containers & remotes
+vscode 'ms-azuretools.vscode-containers'
+vscode 'ms-vscode-remote.remote-containers'
+vscode 'ms-vscode-remote.remote-ssh'
+
+# File types
+vscode 'mechatroner.rainbow-csv'
+vscode 'unifiedjs.vscode-mdx'
+vscode 'tomoki1207.pdf'
+
+# Tint each window a different color, to tell projects apart
+vscode 'stuart.unique-window-colors'

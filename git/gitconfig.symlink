@@ -1,35 +1,25 @@
 # Local/private config goes in the include
 [include]
         path = ~/.gitconfig.local
-[hub]
-        protocol = https
 [alias]
-        co          = checkout
-        com         = checkout master
-        pick        = cherry-pick
-        sneak       = commit --amend --no-edit
-        promote     = !$ZSH/bin/git-promote
-        sweep       = !$ZSH/bin/git-delete-local-merged
-        wtf         = !$ZSH/bin/git-wtf
-        count       = !git shortlog -sn
-        origin-head = !$ZSH/bin/git-origin-head
-        refresh     = !$ZSH/bin/git-refresh
+        co       = checkout
+        pick     = cherry-pick
+        sneak    = commit --amend --no-edit
         # https://stackoverflow.com/a/70205254
-        continue    = "-c core.editor=true rebase --continue"
-[color]
-        diff = auto
-        status = auto
-        branch = auto
-        ui = true
+        continue = "-c core.editor=true rebase --continue"
+        # `git refresh` is bin/git-refresh
 [core]
         excludesfile = ~/.gitignore
-        editor = code --wait
-[apply]
-        whitespace = nowarn
-[mergetool]
-        keepBackup = false
 [diff]
         tool = default-difftool
+        # Better hunks when code moves around
+        algorithm = histogram
+[merge]
+        # Conflicts also show the original lines, not just both sides
+        conflictStyle = zdiff3
+[rerere]
+        # Remember how a conflict was resolved and reuse it next time
+        enabled = true
 [difftool]
         prompt = false
 [difftool "default-difftool"]
@@ -39,32 +29,26 @@
         autocorrect = 1
 [init]
         defaultBranch = main
+[fetch]
+        # Drop remote-tracking branches that were deleted on the remote
+        prune = true
 [push]
-        # See `git help config` (search for push.default)
-        # for more information on different options of the below setting.
-        #
-        # Setting to git 2.0 default to suppress warning message
-        default = simple
+        # First push of a new branch sets its upstream (no `-u` needed)
+        autoSetupRemote = true
 [pull]
         ff = only
+[rebase]
+        # Stash uncommitted changes before a rebase and restore them after
+        autoStash = true
 [credential]
         helper = osxkeychain
-
-# URL shorthands
-[url "https://github.com/"]
-        insteadOf = "gh:"
-        pushInsteadOf = "github:"
-        pushInsteadOf = "git://github.com/"
-        pushInsteadOf = "ssh://git@github.com/"
-[url "https://gist.github.com/"]
-        insteadOf = "gst:"
-        pushInsteadOf = "gist:"
-        pushInsteadOf = "git://gist.github.com/"
-        pushInsteadOf = "ssh://git@gist.github.com/"
-[url "https://"]
-        insteadOf = ssh://
-[url "https://"]
-        insteadOf = git://
+# GitHub uses gh's login (`gh auth login`) instead of a Keychain token
+[credential "https://github.com"]
+        helper =
+        helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+        helper =
+        helper = !gh auth git-credential
 
 # https://git-lfs.github.com/
 [filter "lfs"]

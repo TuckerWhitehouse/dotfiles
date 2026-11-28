@@ -1,0 +1,2 @@
+# Ghostty config, linked to ~/.config/ghostty/config by script/bootstrap.
+# Options: `ghostty +show-config --default --docs` or https://ghostty.org/docs/config

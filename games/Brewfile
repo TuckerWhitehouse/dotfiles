@@ -1,0 +1,15 @@
+# Windows-only Steam games, launched from the Mac Steam client: NotProton
+# enables Steam Play and runs them through a patched copy of CrossOver
+# (paid; free trial). https://github.com/NotProtonNot/NotProton
+# Set Steam > Settings > Compatibility to the CrossOver (Rosetta) runner.
+# No VAC (Valve Anti-Cheat) multiplayer; Tuxera NTFS drives cause corruption.
+cask 'crossover'
+tap 'notprotonnot/notproton'
+cask 'notprotonnot/notproton/notproton'
+
+cask 'curseforge'
+cask 'minecraft'
+cask 'nvidia-geforce-now'
+cask 'openrct2'
+cask 'prismlauncher'
+cask 'steam'
