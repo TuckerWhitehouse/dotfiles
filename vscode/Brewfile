@@ -2,7 +2,7 @@ cask 'visual-studio-code'
 
 # Language-specific extensions live in their topics (aws, java, php).
 # Built in now, so not listed: .env, Mermaid in Markdown preview, .gitignore
-# syntax, YAML/Dockerfile syntax.
+# syntax, YAML/Dockerfile syntax, file icons.
 
 # Editing & formatting
 vscode 'editorconfig.editorconfig'
@@ -34,13 +34,9 @@ vscode 'ms-vscode-remote.remote-containers'
 vscode 'ms-vscode-remote.remote-ssh'
 
 # File types
-vscode 'redhat.vscode-yaml'
 vscode 'mechatroner.rainbow-csv'
 vscode 'unifiedjs.vscode-mdx'
-vscode 'sharat.vscode-brewfile'
-vscode 'dotiful.dotfiles-syntax-highlighting'
 vscode 'tomoki1207.pdf'
 
-# Look & feel
-vscode 'vscode-icons-team.vscode-icons'
+# Tint each window a different color, to tell projects apart
 vscode 'stuart.unique-window-colors'
