@@ -159,6 +159,10 @@ defaults write com.apple.dock launchanim -bool false
 # Don’t group windows by application in Mission Control
 defaults write com.apple.dock expose-group-by-app -bool false
 
+# Clicking the wallpaper doesn’t move windows away to show the desktop
+# (System Settings › Desktop & Dock: “Only in Stage Manager”)
+defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
+
 # Don’t automatically rearrange Spaces based on most recent use
 defaults write com.apple.dock mru-spaces -bool false
 
