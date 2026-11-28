@@ -7,8 +7,6 @@ apps=(
   "Google Chrome"
   "Visual Studio Code"
   "Ghostty"
-  "Notes"
-  "Reminders"
   "Music"
 )
 
