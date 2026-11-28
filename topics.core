@@ -2,12 +2,10 @@
 #
 # Every other topic directory is opt-in. List the ones you want, one per line,
 # in ~/.dotfiles-topics (or set DOTFILES_TOPICS="aws php" for a one-off run).
-homebrew
-zsh
 system
+terminal
 git
 node
 docker
-ghostty
 vscode
 macos

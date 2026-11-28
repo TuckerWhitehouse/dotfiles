@@ -43,8 +43,11 @@ export ZSH=$HOME/.dotfiles
 # Set macOS defaults
 $ZSH/macos/set-defaults.sh
 
-# Install homebrew
-$ZSH/homebrew/install.sh 2>&1
+# Install Homebrew into /opt/homebrew if it's missing
+if ! [ -x /opt/homebrew/bin/brew ]; then
+  echo "  Installing Homebrew for you."
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
 
 # Put brew on the PATH for the rest of this run (a fresh shell may not have it yet)
 eval "$(/opt/homebrew/bin/brew shellenv)"
