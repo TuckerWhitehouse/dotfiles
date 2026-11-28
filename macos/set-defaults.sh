@@ -208,11 +208,10 @@ defaults write com.google.Chrome AppleEnableMouseSwipeNavigateWithScrolls -bool 
 # Kill affected applications                                                  #
 ###############################################################################
 
-for app in "Activity Monitor" \
-	"cfprefsd" \
-	"Dock" \
+# Restart what shows these settings. Apps like Chrome and Activity Monitor
+# pick theirs up the next time they open, so they're left running.
+for app in "Dock" \
 	"Finder" \
-	"Google Chrome" \
 	"SystemUIServer"; do
 	killall "${app}" &> /dev/null
 done
