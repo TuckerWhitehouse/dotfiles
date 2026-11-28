@@ -31,7 +31,8 @@ you change anything in this repo, or every so often to stay current.
 | Turn on an optional topic | Add its name to `~/.dotfiles-topics` |
 | Change a macOS setting | Edit `macos/set-defaults.sh` |
 
-Deleting a line doesn't uninstall anything; `brew uninstall` it as well.
+Deleting a line doesn't uninstall anything. At the end of each run, `dotfiles`
+lists what's installed but in no Brewfile, so you can `brew uninstall` it.
 
 ## Topics
 

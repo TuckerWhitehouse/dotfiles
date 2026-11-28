@@ -153,6 +153,27 @@ setup_topics () {
   fi
 }
 
+# Remove links into this repo whose file is gone (a renamed topic) or whose
+# topic is no longer enabled.
+prune_links () {
+  local enabled=" $(script/topics | tr '\n' ' ') "
+  local link target topic
+
+  for link in "$HOME"/.[!.]* "$HOME/.config"/*
+  do
+    [ -L "$link" ] || continue
+    target="$(readlink "$link")"
+    case "$target" in "$DOTFILES_ROOT"/*) ;; *) continue ;; esac
+    topic="${target#"$DOTFILES_ROOT"/}"
+    topic="${topic%%/*}"
+    if ! [ -e "$target" ] || [[ "$enabled" != *" $topic "* ]]
+    then
+      rm "$link"
+      success "removed stale link $link"
+    fi
+  done
+}
+
 install_dotfiles () {
   info 'installing dotfiles'
 
@@ -180,6 +201,7 @@ install_dotfiles () {
 
 setup_gitconfig
 setup_topics
+prune_links
 install_dotfiles
 
 # Let's install and setup homebrew.
