@@ -10,6 +10,7 @@ cask 'notprotonnot/notproton/notproton'
 cask 'curseforge'
 cask 'minecraft'
 cask 'nvidia-geforce-now'
-cask 'openrct2'
 cask 'prismlauncher'
 cask 'steam'
+
+# OpenRCT2's cask was disabled (not notarized); games/install.sh downloads it

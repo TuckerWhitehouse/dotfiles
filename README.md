@@ -49,7 +49,7 @@ These are opt-in, listed one per line in `~/.dotfiles-topics`:
 | Topic | What it adds |
 |---|---|
 | `mac-mini` | Never sleeps, restarts after power loss, SSH and Tailscale. Run `sudo tailscale up` once after. |
-| `games` | Steam (with CrossOver + NotProton for Windows games), Minecraft, GeForce Now |
+| `games` | Steam (with CrossOver + NotProton for Windows games), Minecraft, GeForce Now, OpenRCT2, and Rosetta |
 | `php` | PHP, Composer, Laravel extensions |
 | `mysql` | MySQL 8.4, MySQL Workbench |
 | `aws` | AWS CLI |
