@@ -1,0 +1,19 @@
+#!/bin/sh
+#
+# docker, starting colima first if it isn't running. It's on PATH ahead of
+# Homebrew's docker, so VS Code's container extensions go through it too.
+# Each call is noted in ~/.colima/last-used, which docker/colima-idle-stop.sh
+# checks before stopping colima.
+
+real=/opt/homebrew/bin/docker
+
+# colima runs docker itself while starting; don't try to start it again then
+if [ -z "$COLIMA_LAZY_STARTING" ]; then
+  mkdir -p "$HOME/.colima" && touch "$HOME/.colima/last-used"
+  if ! colima status > /dev/null 2>&1; then
+    echo "Starting colima…" >&2
+    COLIMA_LAZY_STARTING=1 colima start >&2 || exit
+  fi
+fi
+
+exec "$real" "$@"
