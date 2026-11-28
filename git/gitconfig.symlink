@@ -10,11 +10,6 @@
         # `git refresh` is bin/git-refresh
 [core]
         excludesfile = ~/.gitignore
-        editor = code --wait
-[apply]
-        whitespace = nowarn
-[mergetool]
-        keepBackup = false
 [diff]
         tool = default-difftool
         # Better hunks when code moves around
