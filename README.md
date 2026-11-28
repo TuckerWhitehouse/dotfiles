@@ -10,8 +10,7 @@ git clone https://github.com/TuckerWhitehouse/dotfiles.git ~/.dotfiles
 ```
 
 It asks for your git name and email and which optional topics you want,
-links the config files into `~`, runs `dotfiles`, then sets the Dock's apps
-(`macos/dock.sh`).
+links the config files into `~`, then runs `dotfiles`.
 
 ## Whenever
 
@@ -56,7 +55,6 @@ These are opt-in, listed one per line in `~/.dotfiles-topics`:
 
 - `git refresh`: sync with origin and delete branches that are merged or gone.
 - `script/topics`: print the enabled topics.
-- `macos/dock.sh`: reset the Dock to the apps listed in it.
 - Secrets and machine-only settings go in `~/.localrc`, which isn't in the repo.
 
 <details>
