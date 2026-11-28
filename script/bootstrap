@@ -213,5 +213,9 @@ else
   fail "error installing dependencies"
 fi
 
+info "setting up the Dock"
+macos/dock.sh
+success "Dock"
+
 echo ''
 echo '  All installed!'
