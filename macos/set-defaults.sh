@@ -174,6 +174,9 @@ defaults write com.apple.dock autohide-time-modifier -float 1
 # Make Dock icons of hidden applications translucent
 defaults write com.apple.dock showhidden -bool true
 
+# Show only running apps in the Dock, nothing pinned
+defaults write com.apple.dock static-only -bool true
+
 # Don’t show recent applications in Dock
 defaults write com.apple.dock show-recents -bool false
 
