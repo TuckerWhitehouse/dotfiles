@@ -54,8 +54,9 @@ These are opt-in, listed one per line in `~/.dotfiles-topics`:
 ## Also handy
 
 - `git refresh`: sync with origin and delete branches that are merged or gone.
-- `docker` starts colima (the Docker VM) when needed; it stops after 15–30
-  minutes with no containers running. On the `mac-mini` it just stays on.
+- `docker` (and VS Code's container extensions) start colima, the Docker VM,
+  when needed. It stops once no containers are running and nothing has used
+  `docker` for 15 minutes. On the `mac-mini` it just stays on.
 - `script/topics`: print the enabled topics.
 - Secrets and machine-only settings go in `~/.localrc`, which isn't in the repo.
 

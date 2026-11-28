@@ -3,7 +3,7 @@
 # Let the docker CLI find Homebrew's buildx/compose plugins and store registry
 # logins in the Keychain. Then: on the mac-mini, colima runs all the time
 # (mac-mini/install.sh); everywhere else it starts on first `docker` use
-# (docker.zsh) and a launch agent stops it once it's idle.
+# (bin/docker) and a launch agent stops it once it's idle.
 
 config="$HOME/.docker/config.json"
 plugins="$(brew --prefix)/lib/docker/cli-plugins"
@@ -36,7 +36,7 @@ if ! script/topics | grep -qx mac-mini; then
     <string>$PWD/docker/colima-idle-stop.sh</string>
   </array>
   <key>StartInterval</key>
-  <integer>900</integer>
+  <integer>300</integer>
 </dict>
 </plist>
 PLIST

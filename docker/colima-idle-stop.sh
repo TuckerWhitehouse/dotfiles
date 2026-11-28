@@ -1,17 +1,15 @@
 #!/bin/sh
 #
-# Run every 15 minutes by a launch agent (see docker/install.sh). Stops colima
-# when no containers were running at two checks in a row, i.e. after 15-30
-# idle minutes. Running containers, however quiet, keep it up.
+# Run every 5 minutes by a launch agent (see docker/install.sh). Stops colima
+# once no containers are running and nothing has run `docker` (bin/docker)
+# for 15 minutes. VS Code's Containers view polls docker while it's open, so
+# colima stays up while you're looking at it.
 
 PATH="/opt/homebrew/bin:/usr/bin:/bin"
-marker="$HOME/.colima/idle"
+used="$HOME/.colima/last-used"
 
-if ! colima status > /dev/null 2>&1 || [ -n "$(docker ps --quiet 2> /dev/null)" ]; then
-  rm -f "$marker"
-elif [ -f "$marker" ]; then
-  rm -f "$marker"
-  colima stop
-else
-  touch "$marker"
-fi
+colima status > /dev/null 2>&1 || exit 0
+[ -n "$(docker ps --quiet 2> /dev/null)" ] && exit 0
+[ -n "$(find "$used" -mmin -15 2> /dev/null)" ] && exit 0
+
+colima stop
