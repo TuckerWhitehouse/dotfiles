@@ -1,3 +1,4 @@
 brew 'awscli'
 brew 'cfn-lint'
-cask 'nosql-workbench'
+
+vscode 'kddejong.vscode-cfn-lint'

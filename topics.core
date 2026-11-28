@@ -1,0 +1,11 @@
+# Core topics: always enabled, in this order.
+#
+# Every other topic directory is opt-in. List the ones you want, one per line,
+# in ~/.dotfiles-topics (or set DOTFILES_TOPICS="aws php" for a one-off run).
+system
+terminal
+git
+node
+docker
+vscode
+macos

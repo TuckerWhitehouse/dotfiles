@@ -1,2 +1,5 @@
 brew 'php'
 brew 'composer'
+
+vscode 'bmewburn.vscode-intelephense-client'
+vscode 'laravel.vscode-laravel' # includes Blade and Pint

@@ -1,0 +1,20 @@
+#!/bin/sh
+#
+# Print the enabled topics, one per line: everything in topics.core, then
+# ~/.dotfiles-topics, then $DOTFILES_TOPICS (space-separated). Blank lines and
+# `#` comments are ignored; unknown topics are skipped with a warning.
+
+root="$(cd "$(dirname "$0")/.." && pwd -P)"
+
+{
+  cat "$root/topics.core"
+  if [ -r "$HOME/.dotfiles-topics" ]; then cat "$HOME/.dotfiles-topics"; fi
+  for topic in ${DOTFILES_TOPICS:-}; do echo "$topic"; done
+} | sed -e 's/#.*//' -e 's/[[:space:]]//g' | awk 'NF && !seen[$0]++' |
+while read -r topic; do
+  if [ -d "$root/$topic" ]; then
+    echo "$topic"
+  else
+    echo "dotfiles: unknown topic '$topic'" >&2
+  fi
+done
