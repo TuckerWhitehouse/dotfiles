@@ -8,11 +8,6 @@
         # https://stackoverflow.com/a/70205254
         continue = "-c core.editor=true rebase --continue"
         # `git refresh` is bin/git-refresh
-[color]
-        diff = auto
-        status = auto
-        branch = auto
-        ui = true
 [core]
         excludesfile = ~/.gitignore
         editor = code --wait
@@ -22,6 +17,14 @@
         keepBackup = false
 [diff]
         tool = default-difftool
+        # Better hunks when code moves around
+        algorithm = histogram
+[merge]
+        # Conflicts also show the original lines, not just both sides
+        conflictStyle = zdiff3
+[rerere]
+        # Remember how a conflict was resolved and reuse it next time
+        enabled = true
 [difftool]
         prompt = false
 [difftool "default-difftool"]
@@ -31,14 +34,17 @@
         autocorrect = 1
 [init]
         defaultBranch = main
+[fetch]
+        # Drop remote-tracking branches that were deleted on the remote
+        prune = true
 [push]
-        # See `git help config` (search for push.default)
-        # for more information on different options of the below setting.
-        #
-        # Setting to git 2.0 default to suppress warning message
-        default = simple
+        # First push of a new branch sets its upstream (no `-u` needed)
+        autoSetupRemote = true
 [pull]
         ff = only
+[rebase]
+        # Stash uncommitted changes before a rebase and restore them after
+        autoStash = true
 [credential]
         helper = osxkeychain
 # GitHub uses gh's login (`gh auth login`) instead of a Keychain token
