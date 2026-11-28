@@ -1,21 +1,22 @@
 cask 'visual-studio-code'
 
 # Language-specific extensions live in their topics (aws, java, php).
+# Built in now, so not listed: .env, Mermaid in Markdown preview, .gitignore
+# syntax, YAML/Dockerfile syntax.
 
 # Editing & formatting
 vscode 'editorconfig.editorconfig'
-vscode 'esbenp.prettier-vscode'
-vscode 'dbaeumer.vscode-eslint'
+# oxlint + oxfmt; uses the versions installed in each project
 vscode 'oxc.oxc-vscode'
 vscode 'yoavbls.pretty-ts-errors'
+# TypeScript 7 (native) language server; VS Code still bundles TS 6
 vscode 'typescriptteam.native-preview'
 vscode 'webpro.vscode-knip'
 vscode 'bierner.comment-tagged-templates'
 vscode 'bradlc.vscode-tailwindcss'
 vscode 'npmx-dev.vscode-npmx'
 vscode 'ms-playwright.playwright'
-vscode 'orta.vscode-jest'
-vscode 'firsttris.vscode-jest-runner'
+vscode 'vitest.explorer'
 
 # Python (uv is in system)
 vscode 'ms-python.python'
@@ -26,8 +27,6 @@ vscode 'ms-python.vscode-python-envs'
 # GitHub
 vscode 'github.vscode-pull-request-github'
 vscode 'github.vscode-github-actions'
-vscode 'codezombiech.gitignore'
-vscode 'eamodio.gitlens'
 
 # Containers & remotes
 vscode 'ms-azuretools.vscode-containers'
@@ -36,15 +35,11 @@ vscode 'ms-vscode-remote.remote-ssh'
 
 # File types
 vscode 'redhat.vscode-yaml'
-vscode 'tamasfe.even-better-toml'
-vscode 'mikestead.dotenv'
 vscode 'mechatroner.rainbow-csv'
-vscode 'bierner.markdown-mermaid'
 vscode 'unifiedjs.vscode-mdx'
 vscode 'sharat.vscode-brewfile'
 vscode 'dotiful.dotfiles-syntax-highlighting'
 vscode 'tomoki1207.pdf'
-vscode 'hediet.vscode-drawio'
 
 # Look & feel
 vscode 'vscode-icons-team.vscode-icons'

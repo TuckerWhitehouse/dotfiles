@@ -91,12 +91,11 @@ this script in `bin/`.
   "explorer.confirmDelete": false,
   "workbench.startupEditor": "newUntitledFile",
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": true
+    "source.fixAll.oxc": "explicit"
   },
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.formatOnSave": true,
   "editor.minimap.enabled": false,
-  "editor.renderWhitespace": "all",
-  "eslint.options": {
-    "ignorePath": ".gitignore"
-  }
+  "editor.renderWhitespace": "all"
 }
 ```
