@@ -25,7 +25,15 @@ if ! tailscale status > /dev/null 2>&1; then
   sudo tailscale up
 fi
 
+# Docker: keep colima running, so containers come back after a restart (the
+# docker topic otherwise starts it on demand). It's a login item, so it needs
+# a logged-in user: automatic login, or the FileVault unlock (which logs in).
+brew services start colima
+
 if fdesetup isactive > /dev/null 2>&1; then
   echo "  Note: FileVault is on, so after a power cut this Mac waits at the unlock"
   echo "  screen before sshd/tailscaled start. Unlock it locally, or turn FileVault off."
+elif [ -z "$(defaults read /Library/Preferences/com.apple.loginwindow autoLoginUser 2> /dev/null)" ]; then
+  echo "  Note: turn on automatic login (System Settings → Users & Groups) so colima"
+  echo "  and your containers come back after a power cut without anyone logging in."
 fi

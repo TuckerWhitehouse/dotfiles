@@ -1,4 +1,5 @@
-# Docker engine in a Lima VM, no Docker Desktop (works headless, e.g. on the mac-mini)
+# Docker engine in a Lima VM, no Docker Desktop. Starts on first `docker` use
+# and stops when idle; always on with the mac-mini topic.
 brew 'colima'
 brew 'docker'
 brew 'docker-buildx'
