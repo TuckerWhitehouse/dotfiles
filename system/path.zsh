@@ -10,4 +10,4 @@ export MANPATH="$HOMEBREW_PREFIX/share/man${MANPATH+:$MANPATH}:"
 export INFOPATH="$HOMEBREW_PREFIX/share/info:${INFOPATH:-}"
 
 # ~/.local/bin: uv tools and global npm packages (see node/install.sh)
-export PATH="./bin:$ZSH/bin:$HOME/.local/bin:$PATH"
+export PATH="$ZSH/bin:$HOME/.local/bin:$PATH"

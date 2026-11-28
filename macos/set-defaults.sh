@@ -33,14 +33,8 @@ defaults write NSGlobalDomain PMPrintingExpandedStateForPrint2 -bool true
 # Save to disk (not to iCloud) by default
 defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
 
-# Automatically quit printer app once the print jobs complete
-defaults write com.apple.print.PrintingPrefs "Quit When Finished" -bool true
-
 # Disable automatic termination of inactive apps
 defaults write NSGlobalDomain NSDisableAutomaticTermination -bool true
-
-# Make crash reporter appear as a notification instead of a floating window
-defaults write com.apple.CrashReporter UseUNC 1
 
 # Disable auto-capitalization, smart dashes/quotes, double-space period and
 # auto-correct, as they’re annoying when typing code
@@ -176,9 +170,6 @@ defaults write com.apple.dock showhidden -bool true
 
 # Show only running apps in the Dock, nothing pinned
 defaults write com.apple.dock static-only -bool true
-
-# Don’t show recent applications in Dock
-defaults write com.apple.dock show-recents -bool false
 
 ###############################################################################
 # Apps                                                                        #
