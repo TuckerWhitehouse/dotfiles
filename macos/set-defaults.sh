@@ -171,6 +171,9 @@ defaults write com.apple.dock showhidden -bool true
 # Show only running apps in the Dock, nothing pinned
 defaults write com.apple.dock static-only -bool true
 
+# Don’t show recently used apps in the Dock
+defaults write com.apple.dock show-recents -bool false
+
 ###############################################################################
 # Apps                                                                        #
 ###############################################################################
