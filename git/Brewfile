@@ -2,4 +2,3 @@ brew 'git'
 brew 'git-lfs'
 brew 'gh'
 
-cask 'github'
