@@ -8,6 +8,9 @@ cd "$(dirname "$0")"/..
 
 topics=$(script/topics)
 
+# A failure in one topic doesn't stop the others; they're reported at the end.
+failed=""
+
 for topic in $topics; do
   if [ -f "$topic/Brewfile" ]; then
     # `check` also fails when something is outdated, so this still upgrades
@@ -15,7 +18,7 @@ for topic in $topics; do
       echo "› $topic/Brewfile is up to date"
     else
       echo "› brew bundle --file=$topic/Brewfile"
-      brew bundle --file="$topic/Brewfile"
+      brew bundle --file="$topic/Brewfile" || failed="$failed $topic/Brewfile"
     fi
   fi
 done
@@ -23,7 +26,7 @@ done
 for topic in $topics; do
   if [ -f "$topic/install.sh" ]; then
     echo "› $topic/install.sh"
-    "./$topic/install.sh"
+    "./$topic/install.sh" || failed="$failed $topic/install.sh"
   fi
 done
 
@@ -46,4 +49,9 @@ leftovers=$(for topic in $topics; do [ -f "$topic/Brewfile" ] && cat "$topic/Bre
 if [ -n "$leftovers" ]; then
   echo "› Installed but not in any enabled Brewfile:"
   echo "$leftovers"
+fi
+
+if [ -n "$failed" ]; then
+  echo "› Failed (the rest finished):$failed"
+  exit 1
 fi
