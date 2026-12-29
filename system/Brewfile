@@ -7,8 +7,15 @@ brew 'uv'
 
 cask '1password'
 cask '1password-cli'
+cask 'chatgpt'
 cask 'claude'
 cask 'claude-duet'
+cask 'codex'
+cask 'copilot-cli'
+cask 'displaylink' # driver for DisplayLink docks and monitors
+cask 'github-copilot-app'
 cask 'google-chrome'
+cask 'helium-browser'
 cask 'httpie-desktop'
 cask 'raycast'
+cask 'vanilla' # hides menu bar icons
